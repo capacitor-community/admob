@@ -78,7 +78,7 @@ If you still use Capacitor 7, install `@capacitor-community/admob@7`.
 
 ### Google Mobile Ads SDK versions
 
-This major version pins Google Mobile Ads SDK **25.4.x** on Android and **13.11.0** on iOS (Swift Package Manager and CocoaPods). Leave those versions unless you have a specific need. Google's [Next-Gen SDK for Android](https://developers.google.com/admob/android/next-gen) waits until the next plugin major. See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
+This major version pins Google Mobile Ads SDK **25.5.x** on Android and **13.13.0** on iOS (Swift Package Manager and CocoaPods). Leave those versions unless you have a specific need. The Android plugin uses the `play-services-ads` artifact. See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
 
 ### Android configuration
 
@@ -104,7 +104,7 @@ You can leave these unset. Override them in your app's `variables.gradle` only w
 
 | Variable                       | Artifact                                         | Default  |
 | ------------------------------ | ------------------------------------------------ | -------- |
-| `playServicesAdsVersion`       | `com.google.android.gms:play-services-ads`       | `25.4.+` |
+| `playServicesAdsVersion`       | `com.google.android.gms:play-services-ads`       | `25.5.+` |
 | `userMessagingPlatformVersion` | `com.google.android.ump:user-messaging-platform` | `4.0.0`  |
 | `androidxCoreKTXVersion`       | `androidx.core:core-ktx`                         | `1.15.0` |
 
@@ -1543,7 +1543,9 @@ The reward earned by the user after viewing a rewarded interstitial ad.
 
 From T, pick a set of properties whose keys are in the union K
 
-<code>{ [P in K]: T[P]; }</code>
+<code>{
+ [P in K]: T[P];
+ }</code>
 
 
 ### Enums

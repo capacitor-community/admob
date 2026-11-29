@@ -1,5 +1,9 @@
 # Migration Guide
 
+## Capacitor 9
+
+The plugin now uses Google Mobile Ads 25.5.x on Android and 13.13.0 on iOS. The Android SDK requires API 24 and fits the plugin’s API 26 minimum.
+
 ## Changes in 8.2.0
 
 ### Capacitor 8.5 or later is required
@@ -40,15 +44,9 @@ The Android library now references `proguard-android-optimize.txt`, avoiding AGP
 
 The version-by-version steps under “Breaking changes from earlier versions” apply to releases before v8.
 
-## Google Mobile Ads SDK versions
+### Google Mobile Ads SDK versions in v8
 
-This major version keeps Google Mobile Ads SDK APIs that are deprecated but still supported. Replacing them can change banner sizing and age-restricted treatment, so that work waits for the next major.
-
-Google's [Next-Gen SDK for Android](https://developers.google.com/admob/android/next-gen) also waits for the next major: it changes SDK initialization, ad requests, and mediation.
-
-Pinned versions: Android 25.4.x, iOS 13.11.0 (Swift Package Manager and CocoaPods). CocoaPods support is planned to be removed in the next major.
-
-Android remains on 25.4.x because [SDK 25.5.0 raises the minimum Android API level](https://developers.google.com/admob/android/rel-notes). The iOS update from 13.6.0 to 13.11.0 keeps the plugin's existing platform and toolchain requirements; no public plugin API changes are required.
+Version 8 pinned Android 25.4.x and iOS 13.11.0. The Android pin supported apps below the [SDK 25.5 minimum API level](https://developers.google.com/admob/android/rel-notes).
 
 ## Breaking changes from earlier versions
 
