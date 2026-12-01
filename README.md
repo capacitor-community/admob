@@ -74,7 +74,7 @@ npm install --save-exact @capacitor-community/admob@9.0.0-0
 npx cap sync
 ```
 
-For Capacitor 8 or 7 apps, install `@capacitor-community/admob@8` or `@capacitor-community/admob@7`, respectively. See the [migration guide](docs/migration.md) for the Android SDK change and the engine peer dependency warning.
+For Capacitor 8 apps, use the v8 plugin: `npm install @capacitor-community/admob@8`, then run `npx cap sync`. For Capacitor 7 apps, install `@capacitor-community/admob@7`. See the [migration guide](docs/migration.md) for the Android SDK change and the engine peer dependency warning.
 
 ### Google Mobile Ads SDK versions
 
