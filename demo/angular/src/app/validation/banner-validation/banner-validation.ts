@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdMob, BannerAdPluginEvents } from '@capacitor-community/admob';
 import { Capacitor } from '@capacitor/core';
 import {
@@ -20,79 +20,29 @@ import { addIcons } from 'ionicons';
 import { checkmarkCircle, notificationsCircleOutline, playOutline } from 'ionicons/icons';
 import { Subject, defer, firstValueFrom, forkJoin, fromEvent, filter, take, takeUntil, tap, timeout } from 'rxjs';
 import { bannerBottomOptions } from '../../shared/ad.options';
+import { ValidationResultService } from '../../shared/validation-result.service';
 import { ValidationTestItem } from '../../shared/validation-test-item';
 import { ViewModelStore } from '../../shared/view-model-store';
 
-type BannerEvent =
-  | { name: BannerAdPluginEvents.SizeChanged; width: number; height: number }
-  | { name: BannerAdPluginEvents.Loaded }
-  | { name: BannerAdPluginEvents.FailedToLoad; code: number; message: string };
-
-interface ExpectedEvent {
-  name: BannerAdPluginEvents;
-  matches: (event: BannerEvent) => boolean;
-}
-
-function bannerSize(visible: boolean): ExpectedEvent {
-  return {
-    name: BannerAdPluginEvents.SizeChanged,
-    matches: (event) =>
-      event.name === BannerAdPluginEvents.SizeChanged &&
-      (visible ? event.width > 0 && event.height > 0 : event.width === 0 && event.height === 0),
-  };
-}
-
-const steps: { name: string; run: () => Promise<void>; events: ExpectedEvent[] }[] = [
+const testItems: ValidationTestItem[] = [
   {
+    type: 'method',
     name: 'trackingAuthorizationStatus',
-    run: async () => {
-      const { status } = await AdMob.trackingAuthorizationStatus();
-      if (!['authorized', 'denied', 'notDetermined', 'restricted'].includes(status)) {
-        throw new Error(`Unexpected tracking authorization status: ${status}`);
-      }
-    },
-    events: [],
+    expect: ['authorized', 'denied', 'notDetermined', 'restricted'],
   },
-  {
-    name: 'showBanner',
-    run: () => AdMob.showBanner(bannerBottomOptions),
-    events: [
-      bannerSize(true),
-      { name: BannerAdPluginEvents.Loaded, matches: (event) => event.name === BannerAdPluginEvents.Loaded },
-    ],
-  },
-  { name: 'hideBanner', run: () => AdMob.hideBanner(), events: [bannerSize(false)] },
-  { name: 'resumeBanner', run: () => AdMob.resumeBanner(), events: [bannerSize(true)] },
-  {
-    name: 'removeBanner',
-    run: () => AdMob.removeBanner(),
-    events: Capacitor.getPlatform() === 'ios' ? [] : [bannerSize(false)],
-  },
-  ...(Capacitor.getPlatform() === 'ios'
-    ? [
-        {
-          name: 'getBannerSize',
-          run: async () => {
-            const { width, height } = await AdMob.getBannerSize();
-            if (width !== 0 || height !== 0) throw new Error('Removed banner still has a displayed size');
-          },
-          events: [],
-        },
-      ]
-    : []),
-  {
-    name: 'showBannerFailed',
-    run: () => AdMob.showBanner({ adId: 'showBannerFailed' }),
-    events: [
-      {
-        name: BannerAdPluginEvents.FailedToLoad,
-        matches: (event) =>
-          event.name === BannerAdPluginEvents.FailedToLoad &&
-          typeof event.code === 'number' &&
-          typeof event.message === 'string',
-      },
-    ],
-  },
+  { type: 'method', name: 'showBanner' },
+  { type: 'event', name: BannerAdPluginEvents.SizeChanged, expect: 1 },
+  { type: 'event', name: BannerAdPluginEvents.Loaded },
+  { type: 'method', name: 'hideBanner' },
+  { type: 'event', name: BannerAdPluginEvents.SizeChanged, expect: 0 },
+  { type: 'method', name: 'resumeBanner' },
+  { type: 'event', name: BannerAdPluginEvents.SizeChanged, expect: 1 },
+  { type: 'method', name: 'removeBanner' },
+  Capacitor.getPlatform() === 'ios'
+    ? { type: 'method', name: 'getBannerSize' }
+    : { type: 'event', name: BannerAdPluginEvents.SizeChanged, expect: 0 },
+  { type: 'method', name: 'showBannerFailed' },
+  { type: 'event', name: BannerAdPluginEvents.FailedToLoad, expect: 'error' },
 ];
 
 @Component({
@@ -136,30 +86,25 @@ class ViewModel extends ViewModelStore<BannerValidation> {
   readonly eventItems = signal<ValidationTestItem[]>([]);
   #visit?: AbortController;
   #ready?: Promise<void>;
-  #events = new Subject<BannerEvent>();
+  readonly #results = inject(ValidationResultService);
+  #events = new Subject<{ name: BannerAdPluginEvents; value?: unknown }>();
   #ownsBanner = false;
 
   enter(): Promise<void> {
     this.leave();
     const visit = new AbortController();
     this.#visit = visit;
-    const events = new Subject<BannerEvent>();
-    this.#events = events;
-    this.eventItems.set(
-      steps.flatMap((step): ValidationTestItem[] => [
-        { type: 'method', name: step.name },
-        ...step.events.map(({ name }) => ({ type: 'event' as const, name })),
-      ]),
-    );
+    const events = (this.#events = new Subject());
+    this.eventItems.set(structuredClone(testItems));
 
     this.#ready = Promise.all(
       [
         AdMob.addListener(BannerAdPluginEvents.SizeChanged, (size) =>
-          events.next({ ...size, name: BannerAdPluginEvents.SizeChanged }),
+          events.next({ value: size, name: BannerAdPluginEvents.SizeChanged }),
         ),
         AdMob.addListener(BannerAdPluginEvents.Loaded, () => events.next({ name: BannerAdPluginEvents.Loaded })),
         AdMob.addListener(BannerAdPluginEvents.FailedToLoad, (error) =>
-          events.next({ ...error, name: BannerAdPluginEvents.FailedToLoad }),
+          events.next({ value: error, name: BannerAdPluginEvents.FailedToLoad }),
         ),
       ].map(async (registration) => {
         const handle = await registration;
@@ -175,29 +120,46 @@ class ViewModel extends ViewModelStore<BannerValidation> {
     await this.#ready;
     if (!signal || signal.aborted) return;
 
-    let index = 0;
-    for (const step of steps) {
+    const operations: Record<string, () => Promise<unknown>> = {
+      trackingAuthorizationStatus: async () => (await AdMob.trackingAuthorizationStatus()).status,
+      showBanner: () => AdMob.showBanner(bannerBottomOptions),
+      hideBanner: () => AdMob.hideBanner(),
+      resumeBanner: () => AdMob.resumeBanner(),
+      removeBanner: () => AdMob.removeBanner(),
+      getBannerSize: async () => {
+        const { width, height } = await AdMob.getBannerSize();
+        if (width !== 0 || height !== 0) throw new Error('Removed banner still has a displayed size');
+      },
+      showBannerFailed: () => AdMob.showBanner({ adId: 'showBannerFailed' }),
+    };
+    for (const [methodRow, item] of testItems.entries()) {
       if (signal.aborted) return;
-      const methodRow = index;
-      const eventChecks = step.events.map((expected, offset) =>
-        this.#events.pipe(
-          filter((event) => {
-            if (event.name === BannerAdPluginEvents.FailedToLoad && step.name === 'showBanner') {
-              throw new Error(event.message);
-            }
-            return expected.matches(event);
-          }),
-          take(1),
-          tap(() => this.#mark(methodRow + offset + 1, true)),
-        ),
-      );
-      if (step.name === 'showBanner') this.#ownsBanner = true;
+      if (item.type !== 'method') continue;
+      const eventChecks = [];
+      for (let row = methodRow + 1; testItems[row]?.type === 'event'; row++) {
+        const expected = testItems[row];
+        eventChecks.push(
+          this.#events.pipe(
+            filter((event) => {
+              if (item.name === 'showBanner' && event.name === BannerAdPluginEvents.FailedToLoad)
+                throw new Error('Banner failed to load');
+              return event.name === expected.name && this.#results.resolveResult(expected, true, event.value) === true;
+            }),
+            take(1),
+            tap(() => this.#mark(row, true)),
+          ),
+        );
+      }
+      if (item.name === 'showBanner') this.#ownsBanner = true;
       // Subscribe to every event before invoking the bridge. Native callbacks may arrive before its promise resolves.
       const passed = await firstValueFrom(
         forkJoin([
           ...eventChecks,
-          defer(step.run).pipe(
-            tap({ next: () => this.#mark(methodRow, true), error: () => this.#mark(methodRow, false) }),
+          defer(operations[item.name]).pipe(
+            tap({
+              next: (value) => this.#mark(methodRow, this.#results.resolveResult(item, true, value) === true),
+              error: () => this.#mark(methodRow, false),
+            }),
           ),
         ]).pipe(timeout(30_000), takeUntil(fromEvent(signal, 'abort'))),
       ).then(
@@ -206,14 +168,13 @@ class ViewModel extends ViewModelStore<BannerValidation> {
       );
       if (!passed) {
         if (!signal.aborted && this.eventItems()[methodRow].result !== false) {
-          for (let row = methodRow; row <= methodRow + step.events.length; row++) {
+          for (let row = methodRow; row <= methodRow + eventChecks.length; row++) {
             if (this.eventItems()[row].result === undefined) this.#mark(row, false);
           }
         }
         return;
       }
-      if (step.name === 'removeBanner') this.#ownsBanner = false;
-      index += 1 + step.events.length;
+      if (item.name === 'removeBanner') this.#ownsBanner = false;
     }
   }
 

@@ -19,14 +19,14 @@ export class ValidationResultService {
         }
 
         isChanged = true;
-        return { ...item, result: this.#resolveResult(item, result, value) };
+        return { ...item, result: this.resolveResult(item, result, value) };
       }),
     );
 
     await new Promise<void>((resolve) => setTimeout(resolve, 1000));
   }
 
-  #resolveResult(item: ValidationTestItem, result: boolean | undefined, value: unknown): boolean | undefined {
+  resolveResult(item: ValidationTestItem, result: boolean | undefined, value: unknown): boolean | undefined {
     if (item.expect === undefined) {
       return result;
     }
