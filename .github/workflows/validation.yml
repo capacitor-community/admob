@@ -146,8 +146,10 @@ jobs:
       - run: npm run verify:ios
       - name: Run iOS unit tests
         run: |
-          device=$(xcrun simctl list devices available --json | jq -er '[.devices | to_entries[] | select(.key | contains(".iOS-")) | .value[] | select(.name | startswith("iPhone"))] | last.udid')
-          npm run test:ios -- -destination "platform=iOS Simulator,id=$device" -resultBundlePath "$RUNNER_TEMP/ios-tests.xcresult"
+          runtime="com.apple.CoreSimulator.SimRuntime.iOS-$(xcrun --sdk iphonesimulator --show-sdk-version | tr . -)"
+          device=$(xcrun simctl create "AdMob CI iPhone" com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")
+          xcrun simctl bootstatus "$device" -b
+          npm run test:ios -- -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios-tests.xcresult"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
