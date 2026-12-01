@@ -2,8 +2,9 @@
   "compilerOptions": {
     "allowUnreachableCode": false,
     "declaration": true,
+    "types": [],
     "esModuleInterop": true,
-    "lib": ["dom", "es2017"],
+    "lib": ["dom", "es2020"],
     "module": "esnext",
     "moduleResolution": "node",
     "noFallthroughCasesInSwitch": true,
