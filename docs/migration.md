@@ -2,7 +2,9 @@
 
 ## Capacitor 9
 
-The plugin now uses Google Mobile Ads 25.5.x on Android and 13.13.0 on iOS. The Android SDK requires API 24 and fits the plugin’s API 26 minimum.
+Android now uses Google Mobile Ads Next-Gen 1.2.1 and requires API 26 or later. Remove the legacy `com.google.android.gms:play-services-ads` dependency from your app and check your mediation adapters for Next-Gen support. The Next-Gen SDK does not support global mute or volume settings. The plugin’s Android mute and volume methods resolve without changing playback. iOS uses Google Mobile Ads 13.13.0.
+
+This prerelease pins WebView Native UI Engine 1.0.11. With Capacitor 9, npm's default peer resolution installs the plugin and reports a peer warning because the engine declares support for Capacitor 8. Projects that enforce strict peer resolution cannot install this combination without an app-side override.
 
 ## Changes in 8.2.0
 

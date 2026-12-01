@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ionic-team/capacitor.git",
       "state" : {
-        "revision" : "8d4bada1db638a8e37ea08b069cb6eaf44a44f03",
-        "version" : "9.0.0-rc.1"
+        "revision" : "672f1aa2a7db28d2e337c9f503652dfd1e22da5a",
+        "version" : "9.0.0"
       }
     },
     {
@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/webview-native-ui/engine.git",
       "state" : {
-        "revision" : "439de9e1a0ccd4c1882e03a0f61eb27eb9c201bc",
-        "version" : "1.0.10"
+        "revision" : "9817d1ef0302b5a09a4aff5b6e67352293176a0f",
+        "version" : "1.0.11"
       }
     },
     {

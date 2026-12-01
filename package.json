@@ -39,7 +39,7 @@
     "verify:web": "npm run build",
     "lint": "npm run eslint && npm run prettier -- --check && npm run swiftlint -- lint",
     "fmt": "npm run eslint -- --fix && npm run prettier -- --write && npm run swiftlint -- --fix --format",
-    "eslint": "eslint src/. --ext ts",
+    "eslint": "eslint src/.",
     "prettier": "prettier \"{src/*.ts,**/*.java}\" --plugin=prettier-plugin-java",
     "swiftlint": "node-swiftlint",
     "docgen": "docgen --api AdMobPlugin --output-readme README.md --output-json dist/docs.json",
@@ -51,15 +51,14 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@capacitor/android": "9.0.0-rc.1",
-    "@capacitor/cli": "9.0.0-rc.1",
-    "@capacitor/core": "9.0.0-rc.1",
-    "@capacitor/ios": "9.0.0-rc.1",
-    "@ionic/eslint-config": "^0.4.0",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
-    "@typescript-eslint/eslint-plugin": "^5.27.1",
-    "eslint": "^8.57.1",
+    "eslint": "^10.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.10",
     "np": "^8.0.4",
@@ -74,7 +73,7 @@
   },
   "dependencies": {
     "@rdlabo/capacitor-docgen": "^0.4.1",
-    "@webview-native-ui/engine": "^1.0.10"
+    "@webview-native-ui/engine": "1.0.11"
   },
   "lint-staged": {
     "*.{ts}": [
@@ -87,9 +86,6 @@
     ]
   },
   "prettier": "@ionic/prettier-config",
-  "eslintConfig": {
-    "extends": "@ionic/eslint-config/recommended"
-  },
   "keywords": [
     "capacitor",
     "plugin",
@@ -104,6 +100,11 @@
     }
   },
   "peerDependencies": {
-    "@capacitor/core": ">=9.0.0-rc.1"
+    "@capacitor/core": ">=9.0.0"
+  },
+  "overrides": {
+    "@webview-native-ui/engine": {
+      "@capacitor/core": "$@capacitor/core"
+    }
   }
 }
