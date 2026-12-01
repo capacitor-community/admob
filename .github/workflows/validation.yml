@@ -147,7 +147,8 @@ jobs:
       - name: Run iOS unit tests
         run: |
           runtime="com.apple.CoreSimulator.SimRuntime.iOS-$(xcrun --sdk iphonesimulator --show-sdk-version | tr . -)"
-          device=$(xcrun simctl create "AdMob CI iPhone" com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")
+          device=$(xcrun simctl list devices available --json | jq -er --arg runtime "$runtime" '
+            [.devices[$runtime][] | select(.name | startswith("iPhone"))] | first.udid')
           xcrun simctl bootstatus "$device" -b
           npm run test:ios -- -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/ios-tests.xcresult"
       - uses: actions/upload-artifact@v4
