@@ -22,20 +22,31 @@ vi.mock('@capacitor-community/admob', async (importOriginal) => ({
 
 describe('Banner validation failure reporting', () => {
   let component: BannerValidation;
-  let emitFailure: (error: { code: number; message: string }) => void;
+  let listeners: Map<string, (value?: unknown) => void>;
+  const size = (width: number) => listeners.get(BannerAdPluginEvents.SizeChanged)!({ width, height: width });
+  const loaded = () => listeners.get(BannerAdPluginEvents.Loaded)!();
+  const emitFailure = (error: { code: number; message: string }) =>
+    listeners.get(BannerAdPluginEvents.FailedToLoad)!(error);
+  const validBanner = () => {
+    loaded();
+    size(50);
+  };
 
   beforeEach(async () => {
     vi.useFakeTimers();
     vi.resetAllMocks();
+    listeners = new Map();
     addListener.mockImplementation(async (event, listener) => {
-      if (event === BannerAdPluginEvents.FailedToLoad) emitFailure = listener;
+      listeners.set(event, listener);
       return { remove: async () => undefined };
     });
     vi.mocked(AdMob.trackingAuthorizationStatus).mockResolvedValue({ status: 'authorized' });
-    vi.mocked(AdMob.showBanner).mockResolvedValue();
-    vi.mocked(AdMob.hideBanner).mockResolvedValue();
-    vi.mocked(AdMob.resumeBanner).mockResolvedValue();
-    vi.mocked(AdMob.removeBanner).mockResolvedValue();
+    vi.mocked(AdMob.showBanner).mockImplementation(async ({ adId }) => {
+      if (adId !== 'showBannerFailed') validBanner();
+    });
+    vi.mocked(AdMob.hideBanner).mockImplementation(async () => size(0));
+    vi.mocked(AdMob.resumeBanner).mockImplementation(async () => size(50));
+    vi.mocked(AdMob.removeBanner).mockImplementation(async () => size(0));
     component = TestBed.runInInjectionContext(() => new BannerValidation());
     await component.vm.enter();
   });
@@ -59,7 +70,7 @@ describe('Banner validation failure reporting', () => {
     vi.mocked(AdMob.showBanner).mockImplementation(async ({ adId }) => {
       if (adId === 'showBannerFailed') {
         setTimeout(() => emitFailure({ code: 1, message: 'Invalid ad unit ID' }), 0);
-      }
+      } else validBanner();
     });
 
     await runValidation();
@@ -69,7 +80,9 @@ describe('Banner validation failure reporting', () => {
   });
 
   it('does not treat a rejected request as a successful request start', async () => {
-    vi.mocked(AdMob.showBanner).mockResolvedValueOnce().mockRejectedValueOnce(new Error('Bridge unavailable'));
+    vi.mocked(AdMob.showBanner)
+      .mockImplementationOnce(async () => validBanner())
+      .mockRejectedValueOnce(new Error('Bridge unavailable'));
 
     await runValidation();
 
@@ -77,11 +90,54 @@ describe('Banner validation failure reporting', () => {
     expect(result(BannerAdPluginEvents.FailedToLoad)).toBeUndefined();
   });
 
+  it('waits for a delayed load and the matching size even when size callbacks repeat', async () => {
+    vi.mocked(AdMob.showBanner).mockImplementationOnce(async () => {
+      size(0);
+      setTimeout(() => {
+        size(50);
+        size(50);
+      }, 2000);
+      setTimeout(loaded, 8000);
+    });
+    const run = component.vm.run();
+    await vi.advanceTimersByTimeAsync(7999);
+    expect(AdMob.hideBanner).not.toHaveBeenCalled();
+    await vi.runAllTimersAsync();
+    await run;
+    expect(AdMob.hideBanner).toHaveBeenCalledOnce();
+    expect(
+      component.vm
+        .eventItems()
+        .filter((item) => item.name === BannerAdPluginEvents.SizeChanged)
+        .map((item) => item.result),
+    ).toEqual([true, true, true, true]);
+  });
+
+  it('stops on a missing load, without attributing a later event to the next command', async () => {
+    vi.mocked(AdMob.showBanner).mockImplementationOnce(async () => size(50));
+    await runValidation();
+    expect(result(BannerAdPluginEvents.Loaded)).toBe(false);
+    expect(AdMob.hideBanner).not.toHaveBeenCalled();
+  });
+
+  it('cancels an unfinished visit and ignores callbacks retained by the old visit', async () => {
+    vi.mocked(AdMob.showBanner).mockResolvedValueOnce();
+    const previous = component.vm.run();
+    await vi.advanceTimersByTimeAsync(100);
+    const oldLoaded = listeners.get(BannerAdPluginEvents.Loaded)!;
+    component.vm.leave();
+    await component.vm.enter();
+    oldLoaded();
+    await previous;
+    expect(AdMob.hideBanner).not.toHaveBeenCalled();
+    expect(result(BannerAdPluginEvents.Loaded)).toBeUndefined();
+  });
+
   it('does not pass the failure-event check merely because the request resolves', async () => {
     await runValidation();
 
     expect(result('showBannerFailed')).toBe(true);
-    expect(result(BannerAdPluginEvents.FailedToLoad)).toBeUndefined();
+    expect(result(BannerAdPluginEvents.FailedToLoad)).toBe(false);
   });
 });
 
