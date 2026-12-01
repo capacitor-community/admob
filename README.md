@@ -67,14 +67,14 @@ Capacitor community plugin for native AdMob. This plugin wraps the Google Mobile
 
 This plugin already ships Google Mobile Ads SDK. Install the package, then add your AdMob **application** ID in AndroidManifest / Info.plist. Google's Get started guides for [Android](https://developers.google.com/admob/android/quick-start) and [iOS](https://developers.google.com/admob/ios/quick-start) explain app IDs and SKAdNetwork identifiers (Apple's ad conversion IDs); do not add a second Mobile Ads dependency.
 
-This branch targets Capacitor 9 (9.0.0 or later), iOS 16 or later and Android API 26 or later.
+Plugin prerelease `9.0.0-0` targets Capacitor 9, iOS 16 or later, and Android API 26 or later. The `next` tag tracks subsequent prereleases.
 
 ```bash
-npm install @capacitor-community/admob@next
+npm install --save-exact @capacitor-community/admob@9.0.0-0
 npx cap sync
 ```
 
-If you still use Capacitor 7, install `@capacitor-community/admob@7`.
+For Capacitor 8 or 7 apps, install `@capacitor-community/admob@8` or `@capacitor-community/admob@7`, respectively. See the [migration guide](docs/migration.md) for the Android SDK change and the engine peer dependency warning.
 
 ### Google Mobile Ads SDK versions
 
