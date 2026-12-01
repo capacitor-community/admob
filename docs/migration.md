@@ -1,5 +1,20 @@
 # Migration Guide
 
+## Capacitor 9
+
+For a Capacitor 9 app, install the prerelease and sync your native projects.
+
+```sh
+npm install --save-exact @capacitor-community/admob@9.0.0-0
+npx cap sync
+```
+
+For apps staying on Capacitor 8, install the v8 plugin with `npm install @capacitor-community/admob@8` and run `npx cap sync`.
+
+Android now uses Google Mobile Ads Next-Gen 1.2.1 and requires API 26 or later. Remove the legacy `com.google.android.gms:play-services-ads` dependency from your app and check your mediation adapters for Next-Gen support. The Next-Gen SDK does not support global mute or volume settings. The plugin’s Android mute and volume methods resolve without changing playback. iOS uses Google Mobile Ads 13.13.0.
+
+This prerelease pins WebView Native UI Engine 1.0.11. With Capacitor 9, npm's default peer resolution installs the plugin and reports a peer warning because the engine declares support for Capacitor 8. Projects that enforce strict peer resolution cannot install this combination without an app-side override.
+
 ## Changes in 8.2.0
 
 ### Capacitor 8.5 or later is required
@@ -40,15 +55,9 @@ The Android library now references `proguard-android-optimize.txt`, avoiding AGP
 
 The version-by-version steps under “Breaking changes from earlier versions” apply to releases before v8.
 
-## Google Mobile Ads SDK versions
+### Google Mobile Ads SDK versions in v8
 
-This major version keeps Google Mobile Ads SDK APIs that are deprecated but still supported. Replacing them can change banner sizing and age-restricted treatment, so that work waits for the next major.
-
-Google's [Next-Gen SDK for Android](https://developers.google.com/admob/android/next-gen) also waits for the next major: it changes SDK initialization, ad requests, and mediation.
-
-Pinned versions: Android 25.4.x, iOS 13.11.0 (Swift Package Manager and CocoaPods). CocoaPods support is planned to be removed in the next major.
-
-Android remains on 25.4.x because [SDK 25.5.0 raises the minimum Android API level](https://developers.google.com/admob/android/rel-notes). The iOS update from 13.6.0 to 13.11.0 keeps the plugin's existing platform and toolchain requirements; no public plugin API changes are required.
+Version 8 pinned Android 25.4.x and iOS 13.11.0. The Android pin supported apps below the [SDK 25.5 minimum API level](https://developers.google.com/admob/android/rel-notes).
 
 ## Breaking changes from earlier versions
 

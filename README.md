@@ -67,18 +67,18 @@ Capacitor community plugin for native AdMob. This plugin wraps the Google Mobile
 
 This plugin already ships Google Mobile Ads SDK. Install the package, then add your AdMob **application** ID in AndroidManifest / Info.plist. Google's Get started guides for [Android](https://developers.google.com/admob/android/quick-start) and [iOS](https://developers.google.com/admob/ios/quick-start) explain app IDs and SKAdNetwork identifiers (Apple's ad conversion IDs); do not add a second Mobile Ads dependency.
 
-This plugin targets `@capacitor-community/admob` **v8.2.0** and Capacitor 8.5 or later (within v8). It supports iOS 15 or later and Android API 24 or later.
+Plugin prerelease `9.0.0-0` targets Capacitor 9, iOS 16 or later, and Android API 26 or later. The `next` tag tracks subsequent prereleases.
 
 ```bash
-npm install @capacitor-community/admob
+npm install --save-exact @capacitor-community/admob@9.0.0-0
 npx cap sync
 ```
 
-If you still use Capacitor 7, install `@capacitor-community/admob@7`.
+For Capacitor 8 apps, use the v8 plugin: `npm install @capacitor-community/admob@8`, then run `npx cap sync`. For Capacitor 7 apps, install `@capacitor-community/admob@7`. See the [migration guide](docs/migration.md) for the Android SDK change and the engine peer dependency warning.
 
 ### Google Mobile Ads SDK versions
 
-This major version pins Google Mobile Ads SDK **25.4.x** on Android and **13.11.0** on iOS (Swift Package Manager and CocoaPods). Leave those versions unless you have a specific need. Google's [Next-Gen SDK for Android](https://developers.google.com/admob/android/next-gen) waits until the next plugin major. See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
+This prerelease uses Google Mobile Ads Next-Gen **1.2.1** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
 
 ### Android configuration
 
@@ -104,7 +104,7 @@ You can leave these unset. Override them in your app's `variables.gradle` only w
 
 | Variable                       | Artifact                                         | Default  |
 | ------------------------------ | ------------------------------------------------ | -------- |
-| `playServicesAdsVersion`       | `com.google.android.gms:play-services-ads`       | `25.4.+` |
+| `mobileAdsNextGenVersion` | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | `1.2.1` |
 | `userMessagingPlatformVersion` | `com.google.android.ump:user-messaging-platform` | `4.0.0`  |
 | `androidxCoreKTXVersion`       | `androidx.core:core-ktx`                         | `1.15.0` |
 
@@ -1543,7 +1543,9 @@ The reward earned by the user after viewing a rewarded interstitial ad.
 
 From T, pick a set of properties whose keys are in the union K
 
-<code>{ [P in K]: T[P]; }</code>
+<code>{
+ [P in K]: T[P];
+ }</code>
 
 
 ### Enums
