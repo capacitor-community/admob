@@ -135,6 +135,6 @@ await AdMob.showBanner(options);
 
 `prepareBanner()` resolves when the next banner has loaded, leaving the current banner displayed. Use the same ad unit, size, and request options in `showBanner()` to display it without loading again; position and margin may differ. Without a reusable prepared banner, `showBanner()` works as usual.
 
-Preparing again replaces the previous preparation. `removeBanner()` clears both the displayed and prepared banners. Pending preparation rejects when replaced or removed.
+Preparing again replaces the previous preparation. `removeBanner()` clears both the displayed and prepared banners. Pending preparation rejects when replaced or removed. On iOS, showing a replacement detaches the previous banner view. On Android, destroying the host Activity releases both the displayed banner and any prepared banner.
 
 Preparation emits `Loaded` without `SizeChanged`. Showing a prepared banner emits `SizeChanged` only when the displayed dimensions change, without repeating `Loaded`.

@@ -61,24 +61,24 @@ Made with [contributors-img](https://contrib.rocks).
 
 ## Overview
 
-Capacitor community plugin for native AdMob. This plugin wraps the Google Mobile Ads SDK for iOS and Android so you can display banner, interstitial, rewarded, rewarded interstitial, and app open ads in Capacitor apps. It also covers Google User Messaging Platform (UMP) consent and App Tracking Transparency helpers on iOS.
+Capacitor community plugin for native AdMob. This plugin wraps the Google Mobile Ads SDK for iOS and Android so you can display banner, interstitial, rewarded, rewarded interstitial, app open, and native feed ads in Capacitor apps. It also covers Google User Messaging Platform (UMP) consent and App Tracking Transparency helpers on iOS.
 
 ## Installation
 
 This plugin already ships Google Mobile Ads SDK. Install the package, then add your AdMob **application** ID in AndroidManifest / Info.plist. Google's Get started guides for [Android](https://developers.google.com/admob/android/quick-start) and [iOS](https://developers.google.com/admob/ios/quick-start) explain app IDs and SKAdNetwork identifiers (Apple's ad conversion IDs); do not add a second Mobile Ads dependency.
 
-Plugin prerelease `9.0.0-0` targets Capacitor 9, iOS 16 or later, and Android API 26 or later. The `next` tag tracks subsequent prereleases.
+AdMob 9.0.0 targets Capacitor 9, iOS 16 or later, and Android API 26 or later.
 
 ```bash
-npm install --save-exact @capacitor-community/admob@9.0.0-0
+npm install --save-exact @capacitor-community/admob@9.0.0
 npx cap sync
 ```
 
-For Capacitor 8 apps, use the v8 plugin: `npm install @capacitor-community/admob@8`, then run `npx cap sync`. For Capacitor 7 apps, install `@capacitor-community/admob@7`. See the [migration guide](docs/migration.md) for the Android SDK change and the engine peer dependency warning.
+For Capacitor 8 apps, use the v8 plugin: `npm install @capacitor-community/admob@8`, then run `npx cap sync`. For Capacitor 7 apps, install `@capacitor-community/admob@7`. See the [migration guide](docs/migration.md) for the Android SDK change and Engine 1.2 compatibility.
 
 ### Google Mobile Ads SDK versions
 
-This prerelease uses Google Mobile Ads Next-Gen **1.2.1** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
+AdMob 9.0.0 uses Google Mobile Ads Next-Gen **1.2.1** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
 
 ### Android configuration
 
@@ -192,6 +192,7 @@ Expected result: when `canRequestAds` is true, a Google test banner appears at t
 | Offer a dedicated rewarded experience                             | Rewarded                  | [Rewarded Ads](https://docs.rdlabo.dev/projects/capacitor-admob/docs/rewarded)         |
 | Offer a reward at a natural transition                            | Rewarded interstitial     | [Rewarded Ads](https://docs.rdlabo.dev/projects/capacitor-admob/docs/rewarded)         |
 | Monetize an app-open experience                                   | App Open                  | [App Open Ads](https://docs.rdlabo.dev/projects/capacitor-admob/docs/app-open)         |
+| Display an ad inside a scrolling feed                             | Native Ads                | [Native Ads](./docs/native-ads.md)                                                     |
 
 ## Documentation
 
@@ -201,13 +202,13 @@ Start with [Installation](#installation) above, then [Configuration](https://doc
 - [Consent](https://docs.rdlabo.dev/projects/capacitor-admob/docs/consent) — privacy consent and iOS tracking authorization.
 - [Testing](https://docs.rdlabo.dev/projects/capacitor-admob/docs/testing) — demo ad units, test devices, and consent testing.
 - [Banner Ads](https://docs.rdlabo.dev/projects/capacitor-admob/docs/banner) — banner options, lifecycle, and events.
-- [Native Ads](./docs/native-ads.md) — feed placement, styling, lifecycle, and events.
+- [Native Ads](./docs/native-ads.md#keeping-ads-clear-of-app-bars) — pass `visibleArea` to clip feed ads between a header and a tab bar. Use `release(slotKey)` to free an ad after detaching its slot.
 - Full-screen ads:
   - [Interstitial Ads](https://docs.rdlabo.dev/projects/capacitor-admob/docs/interstitial) — load, show, and multiple prepared ads.
   - [Rewarded Ads](https://docs.rdlabo.dev/projects/capacitor-admob/docs/rewarded) — rewarded video, rewarded interstitial, and server-side verification.
 - [App Open Ads](https://docs.rdlabo.dev/projects/capacitor-admob/docs/app-open) — load and present on foreground transitions.
 - [Ad Events](https://docs.rdlabo.dev/projects/capacitor-admob/docs/events) — shared lifecycle events, errors, and revenue data.
-- [Migration Guide](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) — upgrade steps and behavior changes in v8.2.0 and earlier versions.
+- [Migration Guide](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) — Capacitor 9 requirements and changes from earlier plugin versions.
 
 <!-- rdlabo-docs-omit -->
 ## Index

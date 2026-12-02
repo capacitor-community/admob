@@ -2,10 +2,10 @@
 
 ## Capacitor 9
 
-For a Capacitor 9 app, install the prerelease and sync your native projects.
+For a Capacitor 9 app, install AdMob 9.0.0 and sync your native projects.
 
 ```sh
-npm install --save-exact @capacitor-community/admob@9.0.0-0
+npm install --save-exact @capacitor-community/admob@9.0.0
 npx cap sync
 ```
 
@@ -13,7 +13,7 @@ For apps staying on Capacitor 8, install the v8 plugin with `npm install @capaci
 
 Android now uses Google Mobile Ads Next-Gen 1.2.1 and requires API 26 or later. Remove the legacy `com.google.android.gms:play-services-ads` dependency from your app and check your mediation adapters for Next-Gen support. The Next-Gen SDK does not support global mute or volume settings. The plugin’s Android mute and volume methods resolve without changing playback. iOS uses Google Mobile Ads 13.13.0.
 
-This prerelease pins WebView Native UI Engine 1.0.11. With Capacitor 9, npm's default peer resolution installs the plugin and reports a peer warning because the engine declares support for Capacitor 8. Projects that enforce strict peer resolution cannot install this combination without an app-side override.
+AdMob 9.0.0 uses WebView Native UI Engine 1.2.0 or later in the 1.x series. Engine 1.2.0 declares Capacitor 9 support. If your app added an npm `overrides` entry for the Engine’s `@capacitor/core` peer while testing `9.0.0-0`, remove that entry when upgrading. CocoaPods users should follow the [local Engine pod setup](configuration.md#cocoapods).
 
 ## Changes in 8.2.0
 

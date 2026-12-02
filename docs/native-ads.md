@@ -2,7 +2,7 @@
 
 Native ads are rendered with Google Mobile Ads SDK views owned by this plugin. Your app reserves an HTML slot and supplies a stable key; it does not implement a `NativeAdView` in Kotlin or Swift and does not render ad assets in JavaScript.
 
-Native Ads is available on iOS and Android. Virtual scrolling is not yet supported. A native ad is placed above the WebView, so a pan beginning on the ad may not reach the WebView's scroll container. The implementation updates overlay coordinates as the WebView scrolls, but that cannot solve the initial gesture-routing problem.
+Native Ads supports scrolling feeds on iOS and Android. On Android, drags starting on an ad scroll the WebView. On iOS, pass the feed’s [scroll element](#ios-scroll-container) to enable drags that start on an ad. On both platforms, the Google SDK handles ad taps. Virtual-scroll integrations are experimental and unsupported.
 
 Browsers and PWAs are unsupported. `NativeAdFeed.create()` rejects instead of leaving an empty ad slot.
 
@@ -117,7 +117,7 @@ await modal.onDidDismiss();
 nativeAds.resume();
 ```
 
-Call `destroy()` when leaving a screen. Await `pause()` before presenting an overlay; it rejects if the native hide update fails. `resume()` waits for the viewport to settle before showing eligible placements again. `invalidateLayout()` likewise resolves only after the stale placement has been hidden.
+Call `destroy()` when leaving a screen. On iOS, replacing the main WebView document also releases the previous document’s native ad sessions. Create a new feed in the new document. Await `pause()` before presenting an overlay; it rejects if the native hide update fails. `resume()` waits for the viewport to settle before showing eligible placements again. `invalidateLayout()` likewise resolves only after the stale placement has been hidden.
 
 ## API
 
@@ -179,7 +179,17 @@ Use `isTesting: true` during development to request Google's test ads. For produ
 provide your native ad unit ID in `adId` and omit `isTesting` or set it to `false`.
 Snapshots are available in either mode. The option is supported only on Android.
 
-### Keeping ads clear of app bars
+WebView Native UI Engine manages snapshot capture and switching between the image
+and native view. Each ad slot has its own projection. Images are refreshed when the
+ad is reloaded or its layout changes; pausing, detaching, or destroying the feed
+hides or removes the corresponding projections.
+
+Video creatives and translucent backgrounds retain native tracking. If a snapshot
+is unavailable, not ready, or exceeds the supported dimensions, the native view
+continues tracking. Native SDK views handle ad interactions; snapshots do not
+forward clicks or synthesize impressions.
+
+## Keeping ads clear of app bars
 
 Native ads are drawn above the WebView, so content that the page scrolls under,
 such as a translucent header or a floating tab bar, does not cover them. Pass
@@ -198,17 +208,7 @@ const feed = await NativeAdFeed.create({
     const bar = document.querySelector('ion-tab-bar')?.getBoundingClientRect();
     const alongBottom = bar && bar.width > bar.height && bar.top > window.innerHeight / 2;
     const bottom = alongBottom ? bar.top : window.innerHeight;
-    return { x: 0, y: top, width: window.innerWidth, height: bottom - top };
+    return { x: 0, y: top, width: window.innerWidth, height: Math.max(0, bottom - top) };
   },
 });
 ```
-
-WebView Native UI Engine manages snapshot capture and switching between the image
-and native view. Each ad slot has its own projection. Images are refreshed when the
-ad is reloaded or its layout changes; pausing, detaching, or destroying the feed
-hides or removes the corresponding projections.
-
-Video creatives and translucent backgrounds retain native tracking. If a snapshot
-is unavailable, not ready, or exceeds the supported dimensions, the native view
-continues tracking. Native SDK views handle ad interactions; snapshots do not
-forward clicks or synthesize impressions.
