@@ -6,7 +6,7 @@ Native application IDs belong in AndroidManifest / Info.plist; see [Installation
 
 ## CocoaPods
 
-Swift Package Manager resolves WebView Native UI Engine automatically. For CocoaPods, use the engine 1.0.11 installed with the AdMob npm package.
+Swift Package Manager resolves WebView Native UI Engine automatically. For CocoaPods, use the compatible Engine 1.x release (1.2.0 or later) installed with the AdMob npm package.
 
 Add the following inside the application's target in `ios/App/Podfile`, outside the generated `def capacitor_pods` block:
 
