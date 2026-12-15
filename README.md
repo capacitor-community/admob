@@ -78,7 +78,7 @@ For Capacitor 8 apps, use the v8 plugin: `npm install @capacitor-community/admob
 
 ### Google Mobile Ads SDK versions
 
-AdMob 9.0.0 uses Google Mobile Ads Next-Gen **1.2.1** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
+AdMob 9.0.0 uses Google Mobile Ads Next-Gen **1.7.0** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
 
 ### Android configuration
 
@@ -104,7 +104,7 @@ You can leave these unset. Override them in your app's `variables.gradle` only w
 
 | Variable                       | Artifact                                         | Default  |
 | ------------------------------ | ------------------------------------------------ | -------- |
-| `mobileAdsNextGenVersion` | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | `1.2.1` |
+| `mobileAdsNextGenVersion` | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | `1.7.0` |
 | `userMessagingPlatformVersion` | `com.google.android.ump:user-messaging-platform` | `4.0.0`  |
 | `androidxCoreKTXVersion`       | `androidx.core:core-ktx`                         | `1.15.0` |
 
