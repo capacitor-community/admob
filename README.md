@@ -67,10 +67,10 @@ Capacitor community plugin for native AdMob. This plugin wraps the Google Mobile
 
 This plugin already ships Google Mobile Ads SDK. Install the package, then add your AdMob **application** ID in AndroidManifest / Info.plist. Google's Get started guides for [Android](https://developers.google.com/admob/android/quick-start) and [iOS](https://developers.google.com/admob/ios/quick-start) explain app IDs and SKAdNetwork identifiers (Apple's ad conversion IDs); do not add a second Mobile Ads dependency.
 
-AdMob 9.0.2 targets Capacitor 9, iOS 16 or later, and Android API 26 or later.
+AdMob 9.1.0 targets Capacitor 9, iOS 16 or later, and Android API 26 or later.
 
 ```bash
-npm install --save-exact @capacitor-community/admob@9.0.2
+npm install --save-exact @capacitor-community/admob@9.1.0
 npx cap sync
 ```
 
@@ -78,7 +78,7 @@ For Capacitor 8 apps, use the v8 plugin: `npm install @capacitor-community/admob
 
 ### Google Mobile Ads SDK versions
 
-AdMob 9.0.2 uses Google Mobile Ads Next-Gen **1.6.0** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
+AdMob 9.1.0 uses Google Mobile Ads Next-Gen **1.7.0** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
 
 ### Android configuration
 
@@ -104,7 +104,7 @@ You can leave these unset. Override them in your app's `variables.gradle` only w
 
 | Variable                       | Artifact                                         | Default  |
 | ------------------------------ | ------------------------------------------------ | -------- |
-| `mobileAdsNextGenVersion` | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | `1.6.0` |
+| `mobileAdsNextGenVersion` | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | `1.7.0` |
 | `userMessagingPlatformVersion` | `com.google.android.ump:user-messaging-platform` | `4.0.0`  |
 | `androidxCoreKTXVersion`       | `androidx.core:core-ktx`                         | `1.15.0` |
 
@@ -1334,13 +1334,14 @@ Listens for rewarded interstitial impression-level ad revenue events.
 
 #### AdMobInitializationOptions
 
-| Prop                               | Type                                                              | Description                                                                                                                                                                                                                                     | Default            | Since |
-| ---------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----- |
-| **`testingDevices`**               | <code>string[]</code>                                             | Device IDs to register as test devices when {@link <a href="#admobinitializationoptions">AdMobInitializationOptions.initializeForTesting</a>} is `true`. Requests from registered devices receive test ads and do not generate invalid traffic. |                    | 1.2.0 |
-| **`initializeForTesting`**         | <code>boolean</code>                                              | Whether to register {@link <a href="#admobinitializationoptions">AdMobInitializationOptions.testingDevices</a>} as test devices.                                                                                                                | <code>false</code> | 1.2.0 |
-| **`tagForChildDirectedTreatment`** | <code>boolean</code>                                              | For purposes of the Children's Online Privacy Protection Act (COPPA), there is a setting called tagForChildDirectedTreatment.                                                                                                                   |                    | 3.1.0 |
-| **`tagForUnderAgeOfConsent`**      | <code>boolean</code>                                              | When using this feature, a Tag For Users under the Age of Consent in Europe (TFUA) parameter will be included in all future ad requests.                                                                                                        |                    | 3.1.0 |
-| **`maxAdContentRating`**           | <code><a href="#maxadcontentrating">MaxAdContentRating</a></code> | The maximum ad content rating applied to all ad requests. Ads with a higher rating are excluded.                                                                                                                                                |                    | 3.1.0 |
+| Prop                                  | Type                                                              | Description                                                                                                                                                                                                                                     | Default            | Since |
+| ------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----- |
+| **`testingDevices`**                  | <code>string[]</code>                                             | Device IDs to register as test devices when {@link <a href="#admobinitializationoptions">AdMobInitializationOptions.initializeForTesting</a>} is `true`. Requests from registered devices receive test ads and do not generate invalid traffic. |                    | 1.2.0 |
+| **`initializeForTesting`**            | <code>boolean</code>                                              | Whether to register {@link <a href="#admobinitializationoptions">AdMobInitializationOptions.testingDevices</a>} as test devices.                                                                                                                | <code>false</code> | 1.2.0 |
+| **`coarseLocationCollectionEnabled`** | <code>boolean</code>                                              | Allow Google Mobile Ads to collect coarse location for ad requests on Android when the app already has location permission. Does not request permission. Ignored on iOS.                                                                        | <code>false</code> | 9.1.0 |
+| **`tagForChildDirectedTreatment`**    | <code>boolean</code>                                              | For purposes of the Children's Online Privacy Protection Act (COPPA), there is a setting called tagForChildDirectedTreatment.                                                                                                                   |                    | 3.1.0 |
+| **`tagForUnderAgeOfConsent`**         | <code>boolean</code>                                              | When using this feature, a Tag For Users under the Age of Consent in Europe (TFUA) parameter will be included in all future ad requests.                                                                                                        |                    | 3.1.0 |
+| **`maxAdContentRating`**              | <code><a href="#maxadcontentrating">MaxAdContentRating</a></code> | The maximum ad content rating applied to all ad requests. Ads with a higher rating are excluded.                                                                                                                                                |                    | 3.1.0 |
 
 
 #### TrackingAuthorizationStatusInterface

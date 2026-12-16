@@ -78,6 +78,16 @@ export interface AdMobInitializationOptions {
   initializeForTesting?: boolean;
 
   /**
+   * Allow Google Mobile Ads to collect coarse location for ad requests on Android
+   * when the app already has location permission. Does not request permission.
+   * Ignored on iOS.
+   *
+   * @default false
+   * @since 9.1.0
+   */
+  coarseLocationCollectionEnabled?: boolean;
+
+  /**
    * For purposes of the Children's Online Privacy Protection Act (COPPA),
    * there is a setting called tagForChildDirectedTreatment.
    *

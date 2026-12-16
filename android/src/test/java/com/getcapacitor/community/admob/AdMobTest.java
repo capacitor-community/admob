@@ -95,6 +95,15 @@ public class AdMobTest {
     }
 
     @Test
+    void coarseLocationRequiresExplicitOptIn() {
+        assertEquals(false, sut.createRequestConfiguration(pluginCallMock).isCoarseLocationCollectionEnabled());
+        verify(pluginCallMock).getBoolean("coarseLocationCollectionEnabled", false);
+
+        when(pluginCallMock.getBoolean("coarseLocationCollectionEnabled", false)).thenReturn(true);
+        assertEquals(true, sut.createRequestConfiguration(pluginCallMock).isCoarseLocationCollectionEnabled());
+    }
+
+    @Test
     void destroyingThePluginReleasesItsBanner() {
         sut.handleOnDestroy();
         verify(bannerExecutorMockedConstruction.constructed().get(0)).destroy();
