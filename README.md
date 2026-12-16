@@ -67,10 +67,10 @@ Capacitor community plugin for native AdMob. This plugin wraps the Google Mobile
 
 This plugin already ships Google Mobile Ads SDK. Install the package, then add your AdMob **application** ID in AndroidManifest / Info.plist. Google's Get started guides for [Android](https://developers.google.com/admob/android/quick-start) and [iOS](https://developers.google.com/admob/ios/quick-start) explain app IDs and SKAdNetwork identifiers (Apple's ad conversion IDs); do not add a second Mobile Ads dependency.
 
-AdMob 9.0.0 targets Capacitor 9, iOS 16 or later, and Android API 26 or later.
+AdMob 9.0.2 targets Capacitor 9, iOS 16 or later, and Android API 26 or later.
 
 ```bash
-npm install --save-exact @capacitor-community/admob@9.0.0
+npm install --save-exact @capacitor-community/admob@9.0.2
 npx cap sync
 ```
 
@@ -78,7 +78,7 @@ For Capacitor 8 apps, use the v8 plugin: `npm install @capacitor-community/admob
 
 ### Google Mobile Ads SDK versions
 
-AdMob 9.0.0 uses Google Mobile Ads Next-Gen **1.7.0** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
+AdMob 9.0.2 uses Google Mobile Ads Next-Gen **1.6.0** on Android and Google Mobile Ads **13.13.0** on iOS (Swift Package Manager and CocoaPods). See [Migration](https://docs.rdlabo.dev/projects/capacitor-admob/docs/migration) for the policy behind the pins.
 
 ### Android configuration
 
@@ -104,7 +104,7 @@ You can leave these unset. Override them in your app's `variables.gradle` only w
 
 | Variable                       | Artifact                                         | Default  |
 | ------------------------------ | ------------------------------------------------ | -------- |
-| `mobileAdsNextGenVersion` | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | `1.7.0` |
+| `mobileAdsNextGenVersion` | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | `1.6.0` |
 | `userMessagingPlatformVersion` | `com.google.android.ump:user-messaging-platform` | `4.0.0`  |
 | `androidxCoreKTXVersion`       | `androidx.core:core-ktx`                         | `1.15.0` |
 
