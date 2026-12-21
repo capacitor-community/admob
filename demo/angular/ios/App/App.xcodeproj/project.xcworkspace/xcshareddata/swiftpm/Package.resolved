@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/webview-native-ui/engine.git",
       "state" : {
-        "revision" : "545835bad45995be59a83527140d88430ea8be16",
-        "version" : "1.2.2"
+        "revision" : "d3b951e088f517fef98634f44916f0343b92826e",
+        "version" : "1.2.3"
       }
     },
     {
