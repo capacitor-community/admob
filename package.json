@@ -73,7 +73,7 @@
   },
   "dependencies": {
     "@rdlabo/capacitor-docgen": "^0.4.1",
-    "@webview-native-ui/engine": "^1.2.2"
+    "@webview-native-ui/engine": "^1.2.3"
   },
   "lint-staged": {
     "*.{ts}": [
