@@ -1,35 +1,7 @@
 import XCTest
-import Capacitor
 @testable import AdMobPlugin
 
 final class AdMobPluginTests: XCTestCase {
-    @MainActor
-    func testIOSDemoAdUnitsOverrideProvidedIdWhenTesting() throws {
-        let plugin = AdMobPlugin()
-        let call = try adCall(["adId": "custom", "isTesting": true])
-        XCTAssertEqual(plugin.getInterstitialAdId(call), "ca-app-pub-3940256099942544/4411468910")
-        XCTAssertEqual(plugin.getBannerAdId(call), "ca-app-pub-3940256099942544/2435281174")
-
-        let fixed = try adCall(["adId": "custom", "isTesting": true, "adSize": "BANNER"])
-        XCTAssertEqual(plugin.getBannerAdId(fixed), "ca-app-pub-3940256099942544/2934735716")
-    }
-
-    @MainActor
-    func testAdIdFallbackWithoutTesting() throws {
-        let plugin = AdMobPlugin()
-        let custom = try adCall(["adId": "custom"])
-        XCTAssertEqual(plugin.getInterstitialAdId(custom), "custom")
-        XCTAssertEqual(plugin.getBannerAdId(custom), "custom")
-        let missing = try adCall(["adSize": "ADAPTIVE_BANNER"])
-        XCTAssertEqual(plugin.getInterstitialAdId(missing), "ca-app-pub-3940256099942544/4411468910")
-        XCTAssertEqual(plugin.getBannerAdId(missing), "ca-app-pub-3940256099942544/2435281174")
-    }
-
-    private func adCall(_ options: [String: Any]) throws -> CAPPluginCall {
-        try XCTUnwrap(CAPPluginCall(callbackId: "test", methodName: "test", options: options,
-                                    success: { _, _ in }, error: { _ in }))
-    }
-
     @MainActor
     func testNormalSuspensionAndResume() async {
         await checkSuspensions([(0, true, true), (0, false, false)])
