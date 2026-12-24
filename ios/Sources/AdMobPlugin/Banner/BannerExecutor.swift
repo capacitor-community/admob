@@ -164,8 +164,11 @@ class BannerExecutor: NSObject, BannerViewDelegate {
     }
 
     private func requestedBannerSize(_ call: CAPPluginCall) -> AdSize? {
-        let adSize = call.getString("adSize") ?? "ADAPTIVE_BANNER"
-        switch adSize {
+        Self.fixedBannerSize(call) ?? adaptiveBannerSize()
+    }
+
+    static func fixedBannerSize(_ call: CAPPluginCall) -> AdSize? {
+        switch call.getString("adSize") {
         case "BANNER":
             return AdSizeBanner
         case "LARGE_BANNER":
@@ -179,7 +182,7 @@ class BannerExecutor: NSObject, BannerViewDelegate {
         case "SMART_BANNER":
             return kGADAdSizeSmartBannerPortrait
         default: // ADAPTIVE_BANNER
-            return adaptiveBannerSize()
+            return nil
         }
     }
 

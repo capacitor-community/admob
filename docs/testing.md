@@ -8,12 +8,13 @@ This plugin can request those demo units or register a device through `initializ
 
 Google provides [demo ad units](https://developers.google.com/admob/android/test-ads#demo_ad_units) that always return test ads. Prefer these during development. This plugin supports native iOS and Android only—use the matching platform ID.
 
-Banner demo units used by this plugin and its demo:
+With `isTesting: true`, the plugin selects the following banner demo units. On iOS, omitting `adSize` selects an adaptive banner.
 
 | Platform | Banner `adId` |
 | --- | --- |
 | Android | `ca-app-pub-3940256099942544/6300978111` |
-| iOS | `ca-app-pub-3940256099942544/2934735716` |
+| iOS (adaptive) | `ca-app-pub-3940256099942544/2435281174` |
+| iOS (fixed size) | `ca-app-pub-3940256099942544/2934735716` |
 
 Other format demo IDs are listed in Google's test-ads guides linked above. You can also set `isTesting: true` on banner, interstitial, rewarded, and rewarded interstitial requests. App Open ads have no `isTesting` option; pass a demo ad unit as `adId`.
 
