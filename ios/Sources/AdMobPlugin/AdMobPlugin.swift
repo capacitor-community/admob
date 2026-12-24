@@ -166,7 +166,7 @@ public class AdMobPlugin: CAPPlugin, CAPBridgedPlugin {
      *  https://developers.google.com/admob/ios/interstitial?hl=ja
      */
     @objc func prepareInterstitial(_ call: CAPPluginCall) {
-        let adUnitID = getAdId(call, "ca-app-pub-3940256099942544/1033173712")
+        let adUnitID = getInterstitialAdId(call)
         let request = self.GADRequestWithOption(call.getBool("npa") ?? false)
 
         DispatchQueue.main.async {
@@ -281,6 +281,18 @@ public class AdMobPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    // https://developers.google.com/admob/ios/test-ads#demo_ad_units
+    func getInterstitialAdId(_ call: CAPPluginCall) -> String {
+        getAdId(call, "ca-app-pub-3940256099942544/4411468910")
+    }
+
+    func getBannerAdId(_ call: CAPPluginCall) -> String {
+        let testingID = BannerExecutor.fixedBannerSize(call) == nil
+            ? "ca-app-pub-3940256099942544/2435281174"
+            : "ca-app-pub-3940256099942544/2934735716"
+        return getAdId(call, testingID)
+    }
+
     private func getAdId(_ call: CAPPluginCall, _ testingID: String) -> String {
         let adUnitID = call.getString("adId") ?? testingID
         let isTest = call.getBool("isTesting") ?? false
@@ -381,13 +393,13 @@ extension AdMobPlugin {
     }
 
     @objc func prepareBanner(_ call: CAPPluginCall) {
-        let adUnitID = getAdId(call, "ca-app-pub-3940256099942544/6300978111")
+        let adUnitID = getBannerAdId(call)
         let request = GADRequestWithOption(call.getBool("npa") ?? false)
         DispatchQueue.main.async { self.bannerExecutor.prepareBanner(call, request, adUnitID) }
     }
 
     @objc func showBanner(_ call: CAPPluginCall) {
-        let adUnitID = getAdId(call, "ca-app-pub-3940256099942544/6300978111")
+        let adUnitID = getBannerAdId(call)
         let request = GADRequestWithOption(call.getBool("npa") ?? false)
         DispatchQueue.main.async {
             self.bannerExecutor.showBanner(call, request, adUnitID)
